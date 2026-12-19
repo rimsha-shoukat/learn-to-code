@@ -328,8 +328,96 @@ function findDuplicate(nums) {
 // *******************************
 
 // 15. Sort Colors
+// Time Complexity - O(n) Space Complexity O(1)
+function sortColors(nums) {
+  let i = 0;
+  let j = 0;
+  let k = nums.length - 1;
+  while (j <= k) {
+    if (nums[j] === 0) {
+      [nums[i], nums[j]] = [nums[j], nums[i]];
+      i++;
+      j++;
+    } else if (nums[j] === 1) {
+      j++;
+    } else {
+      [nums[k], nums[j]] = [nums[j], nums[k]];
+      k--;
+    }
+  }
+  return nums;
+}
+// console.log(sortColors([2, 0, 2, 1, 1, 0]));
+
 // 16. Partition Array by Odd and Even
+// Time Complexity - O(n) Space Complexity - O(1)
+function partitionEvenOdd(nums) {
+  let i = 0;
+  let j = nums.length - 1;
+  while (i < j) {
+    while ((nums[i] % 2) === 0 && i < j) {
+      i++;
+    }
+    while ((nums[j] % 2) !== 0 && i < j) {
+      j--;
+    }
+    [nums[i], nums[j]] = [nums[j], nums[i]];
+    i++;
+    j--;
+  }
+  return nums;
+}
+// console.log(partitionEvenOdd([3,1,2,4]));;
+
 // 17. Partition Array Around a Pivot
+// Time Complexity - O(n²) Space Complexity - O(1)
+function partitionAroundPivot1(nums, pivot) {
+  let insertPos = 0;
+  for (let i = 0; i < nums.length; i++) {
+    if (nums[i] < pivot) {
+      const val = nums[i];
+      for (let j = i; j > insertPos; j--) {
+        nums[j] = nums[j - 1];
+      }
+      nums[insertPos] = val;
+      insertPos++;
+    }
+  }
+  for (let i = insertPos; i < nums.length; i++) {
+    if (nums[i] === pivot) {
+      const val = nums[i];
+      for (let j = i; j > insertPos; j--) {
+        nums[j] = nums[j - 1];
+      }
+      nums[insertPos] = val;
+      insertPos++;
+    }
+  }
+
+  return nums;
+}
+// console.log(partitionAroundPivot1([9,12,5,10,14,3,10], 10));
+
+// Time Complexity - O(n) Space Complexity - O(1)
+function partitionAroundPivot2(nums, pivot) {
+  const less = [];
+  const equal = [];
+  const greater = [];
+
+  for (const num of nums) {
+    if (num < pivot) {
+      less.push(num);
+    } else if (num === pivot) {
+      equal.push(num);
+    } else {
+      greater.push(num);
+    }
+  }
+
+  return [...less, ...equal, ...greater];
+}
+// console.log(partitionAroundPivot2([-3, 4, 3, 2], 2));
+
 // 18. Wiggle Sort II
 
 // ************************************
@@ -337,7 +425,7 @@ function findDuplicate(nums) {
 // ************************************
 
 // 19. Maximum Average Subarray I
-// 20. Maximum Sum of Distinct Subarrays With Length K
+// 20. Maximum Sum of Distinct Sub arrays With Length K
 // 21. Find All Anagrams in a String
 // 22. Permutation in String
 // 23. Sliding Window Maximum
