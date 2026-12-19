@@ -34,6 +34,15 @@ Structured step-by-step logic-building exercises and problem sets:
   
 > **Credits & Acknowledgments:** The curriculum and problem structure implemented in this folder are adapted from the official materials by **Nishchal Muradia** ([CodeWithNishchal](https://www.youtube.com/@CodeWithNishchal) | [LinkedIn](https://www.linkedin.com/in/nishchal-muradia/)).
 
+### 2. `searching&sorting/`
+Searching and sorting patterns:
+* **Binary search**
+* **Bubble sort**
+* **Insertion sort**
+* **Merge sort**
+* **Quick sort**
+* **Selection sort**
+
 ## 📬 Connect
 
 Feel free to explore the repository or reach out if you share a passion for clean code and software architecture!
