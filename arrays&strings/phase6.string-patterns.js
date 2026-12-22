@@ -22,7 +22,52 @@ var lengthOfLongestSubstring = function (s) {
 console.log(lengthOfLongestSubstring("abcabcbb"));
 
 // 2. Longest Substring with At Most Two Distinct Characters
+function lengthOfLongestSubstringTwoDistinct(s) {
+  const count = new Map();
+  let left = 0;
+  let maxLen = 0;
+
+  for (let right = 0; right < s.length; right++) {
+    const char = s[right];
+    count.set(char, (count.get(char) || 0) + 1);
+
+    while (count.size > 2) {
+      const leftChar = s[left];
+      count.set(leftChar, count.get(leftChar) - 1);
+      if (count.get(leftChar) === 0) {
+        count.delete(leftChar);
+      }
+      left++;
+    }
+
+    maxLen = Math.max(maxLen, right - left + 1);
+  }
+
+  return maxLen;
+}
+console.log(lengthOfLongestSubstringTwoDistinct("ccaabbb"));
+
 // 3. Longest Substring with At Most K Distinct Characters
+function lengthOfLongestSubstringKDistinct(s, k) {
+  let left = 0, best = 0;
+  const freq = new Map();
+
+  for (let right = 0; right < s.length; right++) {
+    freq.set(s[right], (freq.get(s[right]) || 0) + 1);
+
+    while (freq.size > k) {
+      const c = s[left++];
+      freq.set(c, freq.get(c) - 1);
+      if (freq.get(c) === 0) freq.delete(c);
+    }
+
+    best = Math.max(best, right - left + 1);
+  }
+
+  return best;
+}
+console.log(lengthOfLongestSubstringKDistinct("aabacbebebe"));
+
 // 4. Longest Repeating Character Replacement
 // 5. Max Consecutive Ones III
 
