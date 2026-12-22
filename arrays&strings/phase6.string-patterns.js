@@ -6,6 +6,21 @@
 // **********************************************
 
 // 1. Longest Substring Without Repeating Characters
+var lengthOfLongestSubstring = function (s) {
+  let sub = [];
+  s = Array.from(s);
+  let max = 0;
+  for (let i = 0; i < s.length; i++) {
+    while (sub.includes(s[i])) {
+      sub.shift();
+    }
+    sub.push(s[i]);
+    max = Math.max(max, sub.length);
+  }
+  return max;
+};
+console.log(lengthOfLongestSubstring("abcabcbb"));
+
 // 2. Longest Substring with At Most Two Distinct Characters
 // 3. Longest Substring with At Most K Distinct Characters
 // 4. Longest Repeating Character Replacement
