@@ -419,6 +419,18 @@ function partitionAroundPivot2(nums, pivot) {
 // console.log(partitionAroundPivot2([-3, 4, 3, 2], 2));
 
 // 18. Wiggle Sort II
+// Time Complexity - O(n) Space Complexity - O(n)
+function wiggleSortII(nums) {
+  let sorted = [...nums].sort((a, b) => a - b);
+  let mid = Math.floor((sorted.length + 1) / 2);
+  let left = mid - 1;
+  let right = sorted.length - 1;
+  for (let i = 0; i < nums.length; i++) {
+    nums[i] = (i % 2 === 0) ? sorted[left--] : sorted[right--];
+  }
+  return nums;
+};
+// console.log(wiggleSortII([4,5,5,6]));
 
 // ************************************
 // Level 4: Sliding Window — Fixed Size
